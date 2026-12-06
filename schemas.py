@@ -34,3 +34,20 @@ class UserOut(BaseModel):
     email: str
     full_name: str
     role: str
+
+class TripOut(BaseModel):
+    id: int
+    origin: str
+    destination: str
+    operator: str
+    departure_at: str
+    bus_type: str
+    fare_inr: int
+    seats_left: int
+
+
+class TripPage(BaseModel):
+    items: list[TripOut]
+    total: int
+    page: int
+    limit: int

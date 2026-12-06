@@ -1,0 +1,96 @@
+"""Run the brief's walkthrough checkpoints against a freshly loaded database.
+Usage: python verify.py"""
+import warnings
+
+warnings.filterwarnings("ignore")
+
+import load_seed
+
+load_seed.load()                      # fresh database, so the checks always start the same
+
+from fastapi.testclient import TestClient
+
+from main import app
+
+client = TestClient(app)
+failures = 0
+
+
+def check(name, ok, got=None):
+    global failures
+    if not ok:
+        failures += 1
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"   got: {got}"))
+
+
+def login(email, password="SeatDesk@2026"):
+    return client.post("/auth/login", json={"email": email, "password": password})
+
+
+def auth(email):
+    return {"Authorization": "Bearer " + login(email).json()["access_token"]}
+
+
+def ids(response):
+    return [t["id"] for t in response.json()["items"]]
+
+
+# ---- W01 to W07: health and sign-in ----
+r = client.get("/health")
+check("W01 health", r.status_code == 200 and r.json() == {"status": "ok"}, r.text)
+
+r = login("aarav@mail.test", "wrong")
+check("W02 wrong password -> 401", r.status_code == 401 and r.json()["detail"] == "Wrong email or password", r.text)
+
+r = client.get("/auth/me", headers=auth("aarav@mail.test"))
+check("W03 me", r.status_code == 200 and r.json() == {
+    "id": 5, "email": "aarav@mail.test", "full_name": "Aarav Rao", "role": "passenger"}, r.text)
+
+r = client.get("/auth/me")
+check("W04 me without token -> 401", r.status_code == 401, r.status_code)
+
+body = {"email": "new.user@mail.test", "password": "Passw0rd!", "full_name": "New User"}
+r = client.post("/auth/register", json=body)
+check("W05 register -> 201", r.status_code == 201 and "access_token" in r.json(), r.text)
+
+r = client.post("/auth/register", json=body)
+check("W06 register again -> 400", r.status_code == 400, r.status_code)
+
+r = client.post("/auth/register", json={**body, "email": "x@mail.test", "password": "short"})
+check("W07 short password -> 422", r.status_code == 422, r.status_code)
+
+# ---- W08 to W14: trips ----
+r = client.get("/trips")
+j = r.json()
+first = j["items"][0]
+check("W08 trips list", r.status_code == 200 and j["total"] == 40 and j["page"] == 1 and j["limit"] == 10
+      and ids(r) == [2, 3, 4, 5, 7, 8, 9, 10, 12, 13] and "x-process-time" in r.headers
+      and first == {"id": 2, "origin": "Bengaluru", "destination": "Chennai", "operator": "Highway Kings",
+                    "departure_at": "2026-12-01 18:00:00", "bus_type": "AC Sleeper",
+                    "fare_inr": 920, "seats_left": 26}, r.text[:300])
+
+r = client.get("/trips?origin=Pune&destination=Goa")
+check("W09 Pune to Goa", r.json()["total"] == 4 and ids(r) == [42, 43, 44, 45], r.text[:200])
+
+r = client.get("/trips?max_fare=600")
+check("W10 max_fare 600", r.json()["total"] == 12 and ids(r) == [5, 8, 9, 10, 22, 23, 24, 25, 27, 28], r.text[:200])
+
+r = client.get("/trips?origin=pune&destination=goa&max_fare=800")
+check("W11 case-insensitive filters", r.json()["total"] == 2 and ids(r) == [42, 43], r.text[:200])
+
+r = client.get("/trips?page=2&limit=15")
+j = r.json()
+check("W12 paging", j["total"] == 40 and j["page"] == 2 and j["limit"] == 15 and ids(r) == [
+    20, 22, 23, 24, 25, 27, 28, 29, 30, 32, 33, 34, 35, 37, 38], r.text[:200])
+
+check("W13 max_fare=0 -> 422", client.get("/trips?max_fare=0").status_code == 422)
+check("W13 limit=51 -> 422", client.get("/trips?limit=51").status_code == 422)
+
+r = client.get("/trips/22")
+j = r.json()
+check("W14 trip 22", r.status_code == 200 and j["origin"] == "Pune" and j["destination"] == "Mumbai"
+      and j["departure_at"] == "2026-12-01 18:00:00" and j["bus_type"] == "AC Seater"
+      and j["fare_inr"] == 280 and j["seats_left"] == 35, r.text)
+check("W14 trip 999 -> 404", client.get("/trips/999").status_code == 404)
+
+print("\nDONE:", "all checks passed" if failures == 0 else f"{failures} check(s) failed")
