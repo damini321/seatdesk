@@ -241,4 +241,32 @@ check("register with 80-char password -> 422", r.status_code == 422, r.status_co
 r = login("aarav@mail.test", long_pw)
 check("login with 80-char password -> 401", r.status_code == 401, r.status_code)
 
+# ---- Part C1: algorithms toolkit ----
+from algo import (duplicate_bookings, merge_sorted, pairs_for_budget_hashed,
+                  pairs_for_budget_nested, second_highest_fare)
+from seed_data import build
+
+check("C1 merge_sorted numbers", merge_sorted([360, 540, 1320], [375, 540, 900]) == [360, 375, 540, 540, 900, 1320])
+check("C1 merge_sorted empty", merge_sorted([], [5]) == [5])
+check("C1 merge_sorted ties, a first", merge_sorted([(1, 'a'), (2, 'a')], [(1, 'b'), (2, 'b')],
+      key=lambda t: t[0]) == [(1, 'a'), (1, 'b'), (2, 'a'), (2, 'b')])
+check("C1 second_highest", second_highest_fare([920, 700, 920, 690, 700]) == 700)
+check("C1 second_highest none", second_highest_fare([500, 500]) is None and second_highest_fare([]) is None)
+check("C1 duplicate_bookings small", duplicate_bookings([
+    {"passenger_id": 1, "trip_id": 2}, {"passenger_id": 1, "trip_id": 2},
+    {"passenger_id": 1, "trip_id": 2}, {"passenger_id": 3, "trip_id": 2}]) == [(1, 2)])
+
+data = build()
+fares = [t["fare_inr"] for t in data["trips"]]
+check("C1 second_highest on seed fares is 1500", second_highest_fare(fares) == 1500)
+check("C1 duplicates on seed bookings", duplicate_bookings(data["bookings"]) == [(6, 15), (15, 48), (18, 47), (20, 43)])
+
+p1000 = [(0, 25), (2, 24), (23, 42), (27, 42)]
+p1500 = [(0, 34), (2, 33), (17, 29), (20, 30), (20, 43), (25, 40), (35, 45), (35, 47), (42, 44), (45, 46), (46, 47)]
+for budget, expected in ((1000, p1000), (1500, p1500)):
+    nested = pairs_for_budget_nested(fares, budget)
+    hashed = pairs_for_budget_hashed(fares, budget)
+    check(f"C1 budget {budget} nested", nested == (expected, 1225), nested)
+    check(f"C1 budget {budget} hashed", hashed == (expected, 50), hashed)
+
 print("\nDONE:", "all checks passed" if failures == 0 else f"{failures} check(s) failed")
