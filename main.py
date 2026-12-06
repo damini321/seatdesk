@@ -287,3 +287,51 @@ def pay_booking(
     db.commit()
     db.refresh(booking)
     return booking
+
+
+# ---------- endpoints: lifecycle and cancellation ----------
+
+# The only two status moves allowed through PATCH.
+ALLOWED_MOVES = {("confirmed", "boarded"), ("boarded", "completed")}
+
+
+def hours_until(departure_at, now):
+    """Hours from the desk clock until the bus leaves."""
+    return (datetime.strptime(departure_at, FMT) - datetime.strptime(now, FMT)).total_seconds() / 3600
+
+
+@app.patch("/bookings/{booking_id}/status", response_model=schemas.BookingOut)
+def update_status(
+    booking_id: int,
+    body: schemas.StatusUpdate,
+    user: models.User = Depends(require_roles("operator", "conductor")),
+    db: Session = Depends(get_db),
+):
+    booking = get_booking_or_404(db, booking_id)
+    if (booking.status, body.status) not in ALLOWED_MOVES:
+        raise HTTPException(status_code=400, detail=f"Cannot move from {booking.status} to {body.status}")
+    booking.status = body.status
+    db.commit()
+    db.refresh(booking)
+    return booking
+
+
+@app.post("/bookings/{booking_id}/cancel", response_model=schemas.CancelOut)
+def cancel_booking(
+    booking_id: int,
+    user: models.User = Depends(require_roles("passenger")),
+    db: Session = Depends(get_db),
+):
+    booking = get_own_booking(db, booking_id, user)
+    if booking.status not in ("held", "confirmed"):
+        raise HTTPException(status_code=400, detail="This booking cannot be cancelled")
+    refund = 0                                        # a held booking was never charged
+    if booking.status == "confirmed":
+        h = hours_until(booking.trip.departure_at, DESK_NOW)
+        pct = 90 if h >= 24 else (50 if h >= 12 else 0)
+        refund = booking.amount_inr * pct // 100
+        if refund > 0:
+            db.add(models.Ledger(booking_id=booking.id, entry_type="refund", amount_inr=refund))
+    booking.status = "cancelled"
+    db.commit()
+    return {"id": booking.id, "status": "cancelled", "refund_inr": refund}

@@ -162,4 +162,47 @@ check("W23 summary", j["revenue_inr"] == 183545 and j["bookings_by_status"] == {
     "confirmed": 63, "cancelled": 30, "held": 6, "completed": 16}
     and j["busiest_route"] == "Bengaluru to Hyderabad" and j["busiest_route_seats"] == 47, j)
 
+
+# ---- W24: lifecycle ----
+cond = auth("conductor.one@seatdesk.test")
+patch = lambda who, s: client.patch("/bookings/111/status", json={"status": s}, headers=who)
+check("W24 passenger patch -> 403", patch(aarav, "boarded").status_code == 403)
+check("W24 confirmed -> completed -> 400", patch(cond, "completed").status_code == 400)
+check("W24 status held -> 422", patch(cond, "held").status_code == 422)
+r = patch(cond, "boarded")
+check("W24 boarded -> 200", r.status_code == 200 and r.json()["status"] == "boarded", r.text)
+check("W24 boarded again -> 400", patch(cond, "boarded").status_code == 400)
+r = patch(cond, "completed")
+check("W24 completed -> 200", r.status_code == 200 and r.json()["status"] == "completed", r.text)
+check("W24 cancel completed -> 400", client.post("/bookings/111/cancel", headers=aarav).status_code == 400)
+
+# ---- W25 to W28: cancellation, refunds and listings ----
+cancel = lambda who, bid: client.post(f"/bookings/{bid}/cancel", headers=who)
+r = cancel(auth("dev@mail.test"), 3)
+check("W25 booking 3 refund 740", r.status_code == 200 and r.json()["refund_inr"] == 740, r.text)
+r = cancel(auth("ishaan@mail.test"), 18)
+check("W25 booking 18 refund 2034", r.status_code == 200 and r.json()["refund_inr"] == 2034, r.text)
+rohan = auth("rohan@mail.test")
+r = cancel(rohan, 1)
+check("W25 booking 1 refund 0", r.status_code == 200 and r.json()["refund_inr"] == 0, r.text)
+check("W25 cancel again -> 400", cancel(rohan, 1).status_code == 400)
+r = cancel(auth("kabir@mail.test"), 6)
+check("W25 held booking 6 refund 0", r.status_code == 200 and r.json()["refund_inr"] == 0, r.text)
+check("W25 not the owner -> 403", cancel(rohan, 2).status_code == 403)
+
+r = client.get("/bookings?status=held", headers=ops)
+check("W26 held bookings", r.json()["total"] == 5 and [b["id"] for b in r.json()["items"]] == [
+    38, 112, 113, 114, 115], r.text[:200])
+
+r = client.get("/bookings", headers=aarav)
+check("W27 aarav bookings", r.json()["total"] == 15 and [b["id"] for b in r.json()["items"]] == [
+    22, 27, 28, 35, 41, 62, 72, 82, 91, 106], r.text[:200])
+check("W27 conductor -> 403", client.get("/bookings", headers=cond).status_code == 403)
+check("W27 operator total 115", client.get("/bookings", headers=ops).json()["total"] == 115)
+
+j = summary().json()
+check("W28 summary", j["revenue_inr"] == 180771 and j["bookings_by_status"] == {
+    "confirmed": 59, "cancelled": 34, "completed": 17, "held": 5}
+    and j["busiest_route"] == "Bengaluru to Hyderabad" and j["busiest_route_seats"] == 45, j)
+
 print("\nDONE:", "all checks passed" if failures == 0 else f"{failures} check(s) failed")
