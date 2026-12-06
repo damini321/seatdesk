@@ -1,8 +1,9 @@
 """SeatDesk API application. Run with: uvicorn main:app --port 8000"""
 import logging
 import time
+from datetime import datetime, timedelta
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -10,8 +11,8 @@ from sqlalchemy.orm import Session
 import models
 import schemas
 from db import get_db
-from security import create_token, get_current_user, hash_password, verify_password
-from seed_data import DESK_NOW
+from security import create_token, get_current_user, hash_password, require_roles, verify_password
+from seed_data import DESK_NOW, FMT
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("seatdesk")
@@ -28,6 +29,9 @@ app.add_middleware(
 
 # Statuses whose seats are still taken (a cancelled booking frees its seats).
 SEAT_HOLDING = ("held", "confirmed", "boarded", "completed")
+
+# A held booking created before this moment is more than 15 minutes old at the desk clock.
+STALE_CUTOFF = (datetime.strptime(DESK_NOW, FMT) - timedelta(minutes=15)).strftime(FMT)
 
 
 @app.middleware("http")
@@ -87,7 +91,7 @@ def row_to_item(row) -> dict:
     }
 
 
-# ---------- endpoints ----------
+# ---------- endpoints: health and auth ----------
 
 @app.get("/health")
 def health():
@@ -126,6 +130,8 @@ def me(user: models.User = Depends(get_current_user)):
     return user
 
 
+# ---------- endpoints: trips ----------
+
 @app.get("/trips", response_model=schemas.TripPage)
 def list_trips(
     origin: str | None = None,
@@ -148,3 +154,48 @@ def get_trip(trip_id: int, db: Session = Depends(get_db)):
     if row is None:
         raise HTTPException(status_code=404, detail="Trip not found")
     return row_to_item(row)
+
+
+# ---------- endpoints: operator desk ----------
+
+@app.get("/operator/summary", response_model=schemas.OperatorSummary)
+def operator_summary(
+    user: models.User = Depends(require_roles("operator")),
+    db: Session = Depends(get_db),
+):
+    charges = db.scalar(select(func.coalesce(func.sum(models.Ledger.amount_inr), 0))
+                        .where(models.Ledger.entry_type == "charge"))
+    refunds = db.scalar(select(func.coalesce(func.sum(models.Ledger.amount_inr), 0))
+                        .where(models.Ledger.entry_type == "refund"))
+    by_status = dict(db.execute(
+        select(models.Booking.status, func.count()).group_by(models.Booking.status)).all())
+    busiest = db.execute(
+        select(models.Route.origin, models.Route.destination, func.sum(models.Booking.seats).label("s"))
+        .join(models.Trip, models.Trip.route_id == models.Route.id)
+        .join(models.Booking, models.Booking.trip_id == models.Trip.id)
+        .where(models.Booking.status != "cancelled")
+        .group_by(models.Route.id, models.Route.origin, models.Route.destination)
+        .order_by(func.sum(models.Booking.seats).desc(), models.Route.id.asc())
+    ).first()
+    return {
+        "revenue_inr": charges - refunds,
+        "bookings_by_status": by_status,
+        "busiest_route": f"{busiest[0]} to {busiest[1]}" if busiest else None,
+        "busiest_route_seats": busiest[2] if busiest else 0,
+    }
+
+
+@app.post("/operator/release-stale-holds", response_model=schemas.ReleaseOut)
+def release_stale_holds(
+    user: models.User = Depends(require_roles("operator")),
+    db: Session = Depends(get_db),
+):
+    stale = db.scalars(
+        select(models.Booking)
+        .where(models.Booking.status == "held", models.Booking.created_at < STALE_CUTOFF)
+        .order_by(models.Booking.id)
+    ).all()
+    for booking in stale:
+        booking.status = "cancelled"                  # no ledger row: it was never charged
+    db.commit()
+    return {"released": len(stale), "booking_ids": [b.id for b in stale]}

@@ -1,5 +1,6 @@
 """Run the brief's walkthrough checkpoints against a freshly loaded database.
 Usage: python verify.py"""
+import os
 import warnings
 
 warnings.filterwarnings("ignore")
@@ -7,6 +8,8 @@ warnings.filterwarnings("ignore")
 import load_seed
 
 load_seed.load()                      # fresh database, so the checks always start the same
+if os.path.exists("notifications.log"):
+    os.remove("notifications.log")
 
 from fastapi.testclient import TestClient
 
@@ -95,5 +98,30 @@ check("W14 trip 22", r.status_code == 200 and j["origin"] == "Pune" and j["desti
       and j["departure_at"] == "2026-12-01 18:00:00" and j["bus_type"] == "AC Seater"
       and j["fare_inr"] == 280 and j["seats_left"] == 35, r.text)
 check("W14 trip 999 -> 404", client.get("/trips/999").status_code == 404)
+
+
+# ---- W15 to W18: operator desk ----
+def summary(email="ops.manager@seatdesk.test"):
+    return client.get("/operator/summary", headers=auth(email))
+
+
+check("W15 summary as passenger -> 403", summary("aarav@mail.test").status_code == 403)
+
+j = summary().json()
+check("W16 summary", j["revenue_inr"] == 182705 and j["bookings_by_status"] == {
+    "confirmed": 62, "cancelled": 18, "held": 14, "completed": 16}
+    and j["busiest_route"] == "Goa to Mumbai" and j["busiest_route_seats"] == 38, j)
+
+ops = auth("ops.manager@seatdesk.test")
+r = client.post("/operator/release-stale-holds", headers=ops)
+check("W17 release stale holds", r.json() == {"released": 12, "booking_ids": [
+    8, 11, 14, 25, 28, 58, 63, 78, 104, 105, 106, 107]}, r.text)
+r = client.post("/operator/release-stale-holds", headers=ops)
+check("W17 release again -> 0", r.json()["released"] == 0, r.text)
+
+j = summary().json()
+check("W18 summary after release", j["revenue_inr"] == 182705 and j["bookings_by_status"] == {
+    "confirmed": 62, "cancelled": 30, "held": 2, "completed": 16}
+    and j["busiest_route"] == "Goa to Mumbai" and j["busiest_route_seats"] == 34, j)
 
 print("\nDONE:", "all checks passed" if failures == 0 else f"{failures} check(s) failed")
