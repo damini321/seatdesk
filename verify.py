@@ -205,4 +205,40 @@ check("W28 summary", j["revenue_inr"] == 180771 and j["bookings_by_status"] == {
     "confirmed": 59, "cancelled": 34, "completed": 17, "held": 5}
     and j["busiest_route"] == "Bengaluru to Hyderabad" and j["busiest_route_seats"] == 45, j)
 
+# ---- Extra Part B checks: CORS, tampered tokens, ledger, long passwords ----
+pre = client.options("/bookings", headers={
+    "Origin": "http://localhost:5500", "Access-Control-Request-Method": "POST"})
+check("CORS allowed origin gets the header",
+      pre.headers.get("access-control-allow-origin") == "http://localhost:5500", dict(pre.headers))
+print("     preflight localhost:5500 ->", pre.status_code,
+      "access-control-allow-origin:", pre.headers.get("access-control-allow-origin"))
+
+evil = client.options("/bookings", headers={
+    "Origin": "http://evil.test", "Access-Control-Request-Method": "POST"})
+check("CORS unknown origin gets no header",
+      "access-control-allow-origin" not in evil.headers, dict(evil.headers))
+print("     preflight evil.test ->", evil.status_code,
+      "access-control-allow-origin:", evil.headers.get("access-control-allow-origin"))
+
+token = login("aarav@mail.test").json()["access_token"]
+head, payload, sig = token.split(".")
+bad_payload = head + "." + payload[:-2] + ("AA" if payload[-2:] != "AA" else "BB") + "." + sig
+bad_sig = head + "." + payload + "." + sig[:-2] + ("AA" if sig[-2:] != "AA" else "BB")
+r1 = client.get("/auth/me", headers={"Authorization": "Bearer " + bad_payload})
+r2 = client.get("/auth/me", headers={"Authorization": "Bearer " + bad_sig})
+check("tampered payload -> 401", r1.status_code == 401, r1.status_code)
+check("tampered signature -> 401", r2.status_code == 401, r2.status_code)
+
+import sqlite3
+con = sqlite3.connect("seatdesk.db")
+total, refunds = con.execute("select count(*), sum(entry_type='refund') from ledger").fetchone()
+con.close()
+check("ledger has 105 rows, 14 refunds", (total, refunds) == (105, 14), (total, refunds))
+
+long_pw = "a" * 80
+r = client.post("/auth/register", json={"email": "long@mail.test", "password": long_pw, "full_name": "Long"})
+check("register with 80-char password -> 422", r.status_code == 422, r.status_code)
+r = login("aarav@mail.test", long_pw)
+check("login with 80-char password -> 401", r.status_code == 401, r.status_code)
+
 print("\nDONE:", "all checks passed" if failures == 0 else f"{failures} check(s) failed")
