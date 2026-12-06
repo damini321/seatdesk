@@ -1,0 +1,2144 @@
+{
+ "bookings": [
+  {
+   "amount_inr": 1520,
+   "created_at": "2026-11-30 20:29:00",
+   "id": 1,
+   "passenger_id": 9,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 47
+  },
+  {
+   "amount_inr": 1160,
+   "created_at": "2026-11-30 11:30:00",
+   "id": 2,
+   "passenger_id": 19,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 37
+  },
+  {
+   "amount_inr": 1480,
+   "created_at": "2026-11-30 09:25:00",
+   "id": 3,
+   "passenger_id": 15,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 48
+  },
+  {
+   "amount_inr": 740,
+   "created_at": "2026-11-29 14:09:00",
+   "id": 4,
+   "passenger_id": 6,
+   "seats": 1,
+   "status": "cancelled",
+   "trip_id": 48
+  },
+  {
+   "amount_inr": 780,
+   "created_at": "2026-11-29 17:25:00",
+   "id": 5,
+   "passenger_id": 18,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 40
+  },
+  {
+   "amount_inr": 1170,
+   "created_at": "2026-12-01 08:52:00",
+   "id": 6,
+   "passenger_id": 7,
+   "seats": 3,
+   "status": "held",
+   "trip_id": 24
+  },
+  {
+   "amount_inr": 560,
+   "created_at": "2026-11-30 16:13:00",
+   "id": 7,
+   "passenger_id": 12,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 23
+  },
+  {
+   "amount_inr": 4640,
+   "created_at": "2026-12-01 08:40:00",
+   "id": 8,
+   "passenger_id": 10,
+   "seats": 4,
+   "status": "held",
+   "trip_id": 39
+  },
+  {
+   "amount_inr": 760,
+   "created_at": "2026-11-29 20:21:00",
+   "id": 9,
+   "passenger_id": 8,
+   "seats": 1,
+   "status": "completed",
+   "trip_id": 36
+  },
+  {
+   "amount_inr": 840,
+   "created_at": "2026-11-30 18:45:00",
+   "id": 10,
+   "passenger_id": 17,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 22
+  },
+  {
+   "amount_inr": 1100,
+   "created_at": "2026-12-01 08:02:00",
+   "id": 11,
+   "passenger_id": 15,
+   "seats": 1,
+   "status": "held",
+   "trip_id": 49
+  },
+  {
+   "amount_inr": 2400,
+   "created_at": "2026-12-01 04:08:00",
+   "id": 12,
+   "passenger_id": 6,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 35
+  },
+  {
+   "amount_inr": 1380,
+   "created_at": "2026-11-29 14:18:00",
+   "id": 13,
+   "passenger_id": 15,
+   "seats": 2,
+   "status": "cancelled",
+   "trip_id": 3
+  },
+  {
+   "amount_inr": 4470,
+   "created_at": "2026-12-01 08:34:00",
+   "id": 14,
+   "passenger_id": 10,
+   "seats": 3,
+   "status": "held",
+   "trip_id": 15
+  },
+  {
+   "amount_inr": 3480,
+   "created_at": "2026-11-29 10:39:00",
+   "id": 15,
+   "passenger_id": 11,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 37
+  },
+  {
+   "amount_inr": 1160,
+   "created_at": "2026-12-01 08:26:00",
+   "id": 16,
+   "passenger_id": 12,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 27
+  },
+  {
+   "amount_inr": 1490,
+   "created_at": "2026-11-30 07:47:00",
+   "id": 17,
+   "passenger_id": 6,
+   "seats": 1,
+   "status": "cancelled",
+   "trip_id": 15
+  },
+  {
+   "amount_inr": 2260,
+   "created_at": "2026-11-30 10:35:00",
+   "id": 18,
+   "passenger_id": 17,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 14
+  },
+  {
+   "amount_inr": 4470,
+   "created_at": "2026-12-01 07:46:00",
+   "id": 19,
+   "passenger_id": 17,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 15
+  },
+  {
+   "amount_inr": 3510,
+   "created_at": "2026-11-29 12:37:00",
+   "id": 20,
+   "passenger_id": 13,
+   "seats": 3,
+   "status": "completed",
+   "trip_id": 31
+  },
+  {
+   "amount_inr": 6120,
+   "created_at": "2026-11-30 18:24:00",
+   "id": 21,
+   "passenger_id": 10,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 19
+  },
+  {
+   "amount_inr": 3510,
+   "created_at": "2026-11-29 19:55:00",
+   "id": 22,
+   "passenger_id": 5,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 44
+  },
+  {
+   "amount_inr": 640,
+   "created_at": "2026-11-30 13:03:00",
+   "id": 23,
+   "passenger_id": 20,
+   "seats": 2,
+   "status": "cancelled",
+   "trip_id": 29
+  },
+  {
+   "amount_inr": 1560,
+   "created_at": "2026-11-30 05:09:00",
+   "id": 24,
+   "passenger_id": 20,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 28
+  },
+  {
+   "amount_inr": 740,
+   "created_at": "2026-12-01 08:02:00",
+   "id": 25,
+   "passenger_id": 16,
+   "seats": 1,
+   "status": "held",
+   "trip_id": 48
+  },
+  {
+   "amount_inr": 310,
+   "created_at": "2026-11-29 13:55:00",
+   "id": 26,
+   "passenger_id": 12,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 25
+  },
+  {
+   "amount_inr": 1920,
+   "created_at": "2026-11-30 04:09:00",
+   "id": 27,
+   "passenger_id": 5,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 8
+  },
+  {
+   "amount_inr": 390,
+   "created_at": "2026-12-01 08:07:00",
+   "id": 28,
+   "passenger_id": 5,
+   "seats": 1,
+   "status": "held",
+   "trip_id": 28
+  },
+  {
+   "amount_inr": 1860,
+   "created_at": "2026-12-01 04:54:00",
+   "id": 29,
+   "passenger_id": 17,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 42
+  },
+  {
+   "amount_inr": 290,
+   "created_at": "2026-12-01 04:18:00",
+   "id": 30,
+   "passenger_id": 17,
+   "seats": 1,
+   "status": "cancelled",
+   "trip_id": 27
+  },
+  {
+   "amount_inr": 3480,
+   "created_at": "2026-12-01 08:46:00",
+   "id": 31,
+   "passenger_id": 13,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 39
+  },
+  {
+   "amount_inr": 3240,
+   "created_at": "2026-11-29 16:21:00",
+   "id": 32,
+   "passenger_id": 11,
+   "seats": 4,
+   "status": "cancelled",
+   "trip_id": 34
+  },
+  {
+   "amount_inr": 2440,
+   "created_at": "2026-11-30 17:02:00",
+   "id": 33,
+   "passenger_id": 20,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 43
+  },
+  {
+   "amount_inr": 4400,
+   "created_at": "2026-11-30 12:28:00",
+   "id": 34,
+   "passenger_id": 16,
+   "seats": 4,
+   "status": "cancelled",
+   "trip_id": 49
+  },
+  {
+   "amount_inr": 3240,
+   "created_at": "2026-11-29 13:05:00",
+   "id": 35,
+   "passenger_id": 5,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 18
+  },
+  {
+   "amount_inr": 2760,
+   "created_at": "2026-12-01 08:50:00",
+   "id": 36,
+   "passenger_id": 10,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 3
+  },
+  {
+   "amount_inr": 3200,
+   "created_at": "2026-12-01 05:16:00",
+   "id": 37,
+   "passenger_id": 7,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 35
+  },
+  {
+   "amount_inr": 1520,
+   "created_at": "2026-12-01 08:58:00",
+   "id": 38,
+   "passenger_id": 18,
+   "seats": 2,
+   "status": "held",
+   "trip_id": 47
+  },
+  {
+   "amount_inr": 3040,
+   "created_at": "2026-12-01 02:03:00",
+   "id": 39,
+   "passenger_id": 18,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 47
+  },
+  {
+   "amount_inr": 1320,
+   "created_at": "2026-11-30 03:02:00",
+   "id": 40,
+   "passenger_id": 12,
+   "seats": 4,
+   "status": "completed",
+   "trip_id": 21
+  },
+  {
+   "amount_inr": 3390,
+   "created_at": "2026-11-30 06:15:00",
+   "id": 41,
+   "passenger_id": 5,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 14
+  },
+  {
+   "amount_inr": 1130,
+   "created_at": "2026-11-30 15:41:00",
+   "id": 42,
+   "passenger_id": 9,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 14
+  },
+  {
+   "amount_inr": 1500,
+   "created_at": "2026-12-01 03:04:00",
+   "id": 43,
+   "passenger_id": 15,
+   "seats": 1,
+   "status": "cancelled",
+   "trip_id": 16
+  },
+  {
+   "amount_inr": 2340,
+   "created_at": "2026-11-30 20:37:00",
+   "id": 44,
+   "passenger_id": 12,
+   "seats": 2,
+   "status": "cancelled",
+   "trip_id": 44
+  },
+  {
+   "amount_inr": 1860,
+   "created_at": "2026-12-01 06:34:00",
+   "id": 45,
+   "passenger_id": 18,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 7
+  },
+  {
+   "amount_inr": 780,
+   "created_at": "2026-11-29 16:28:00",
+   "id": 46,
+   "passenger_id": 11,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 38
+  },
+  {
+   "amount_inr": 1080,
+   "created_at": "2026-11-30 09:30:00",
+   "id": 47,
+   "passenger_id": 6,
+   "seats": 1,
+   "status": "cancelled",
+   "trip_id": 18
+  },
+  {
+   "amount_inr": 3080,
+   "created_at": "2026-11-29 20:24:00",
+   "id": 48,
+   "passenger_id": 6,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 12
+  },
+  {
+   "amount_inr": 640,
+   "created_at": "2026-11-29 23:19:00",
+   "id": 49,
+   "passenger_id": 18,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 29
+  },
+  {
+   "amount_inr": 3480,
+   "created_at": "2026-11-29 19:37:00",
+   "id": 50,
+   "passenger_id": 9,
+   "seats": 3,
+   "status": "cancelled",
+   "trip_id": 32
+  },
+  {
+   "amount_inr": 6000,
+   "created_at": "2026-11-30 13:07:00",
+   "id": 51,
+   "passenger_id": 12,
+   "seats": 4,
+   "status": "completed",
+   "trip_id": 16
+  },
+  {
+   "amount_inr": 1830,
+   "created_at": "2026-11-29 14:33:00",
+   "id": 52,
+   "passenger_id": 11,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 43
+  },
+  {
+   "amount_inr": 770,
+   "created_at": "2026-11-29 10:04:00",
+   "id": 53,
+   "passenger_id": 7,
+   "seats": 1,
+   "status": "cancelled",
+   "trip_id": 12
+  },
+  {
+   "amount_inr": 780,
+   "created_at": "2026-11-30 02:36:00",
+   "id": 54,
+   "passenger_id": 17,
+   "seats": 1,
+   "status": "cancelled",
+   "trip_id": 38
+  },
+  {
+   "amount_inr": 2260,
+   "created_at": "2026-11-30 04:58:00",
+   "id": 55,
+   "passenger_id": 8,
+   "seats": 2,
+   "status": "cancelled",
+   "trip_id": 14
+  },
+  {
+   "amount_inr": 2310,
+   "created_at": "2026-11-30 05:24:00",
+   "id": 56,
+   "passenger_id": 15,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 12
+  },
+  {
+   "amount_inr": 3600,
+   "created_at": "2026-11-30 16:29:00",
+   "id": 57,
+   "passenger_id": 20,
+   "seats": 3,
+   "status": "completed",
+   "trip_id": 41
+  },
+  {
+   "amount_inr": 1100,
+   "created_at": "2026-12-01 08:41:00",
+   "id": 58,
+   "passenger_id": 19,
+   "seats": 1,
+   "status": "held",
+   "trip_id": 49
+  },
+  {
+   "amount_inr": 2980,
+   "created_at": "2026-11-29 16:04:00",
+   "id": 59,
+   "passenger_id": 13,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 15
+  },
+  {
+   "amount_inr": 780,
+   "created_at": "2026-11-30 03:52:00",
+   "id": 60,
+   "passenger_id": 12,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 40
+  },
+  {
+   "amount_inr": 1620,
+   "created_at": "2026-11-30 18:31:00",
+   "id": 61,
+   "passenger_id": 7,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 34
+  },
+  {
+   "amount_inr": 1800,
+   "created_at": "2026-11-30 08:07:00",
+   "id": 62,
+   "passenger_id": 5,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 5
+  },
+  {
+   "amount_inr": 1490,
+   "created_at": "2026-12-01 08:44:00",
+   "id": 63,
+   "passenger_id": 6,
+   "seats": 1,
+   "status": "held",
+   "trip_id": 15
+  },
+  {
+   "amount_inr": 1780,
+   "created_at": "2026-12-01 06:25:00",
+   "id": 64,
+   "passenger_id": 9,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 45
+  },
+  {
+   "amount_inr": 1280,
+   "created_at": "2026-11-29 10:41:00",
+   "id": 65,
+   "passenger_id": 12,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 29
+  },
+  {
+   "amount_inr": 1490,
+   "created_at": "2026-12-01 03:51:00",
+   "id": 66,
+   "passenger_id": 15,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 15
+  },
+  {
+   "amount_inr": 3600,
+   "created_at": "2026-11-29 14:00:00",
+   "id": 67,
+   "passenger_id": 14,
+   "seats": 4,
+   "status": "cancelled",
+   "trip_id": 4
+  },
+  {
+   "amount_inr": 4640,
+   "created_at": "2026-11-30 19:10:00",
+   "id": 68,
+   "passenger_id": 6,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 39
+  },
+  {
+   "amount_inr": 3240,
+   "created_at": "2026-12-01 07:21:00",
+   "id": 69,
+   "passenger_id": 7,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 18
+  },
+  {
+   "amount_inr": 930,
+   "created_at": "2026-11-29 19:15:00",
+   "id": 70,
+   "passenger_id": 20,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 7
+  },
+  {
+   "amount_inr": 3680,
+   "created_at": "2026-11-29 13:39:00",
+   "id": 71,
+   "passenger_id": 18,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 2
+  },
+  {
+   "amount_inr": 1880,
+   "created_at": "2026-11-30 09:00:00",
+   "id": 72,
+   "passenger_id": 5,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 10
+  },
+  {
+   "amount_inr": 300,
+   "created_at": "2026-11-30 04:27:00",
+   "id": 73,
+   "passenger_id": 12,
+   "seats": 1,
+   "status": "completed",
+   "trip_id": 26
+  },
+  {
+   "amount_inr": 3480,
+   "created_at": "2026-11-30 13:45:00",
+   "id": 74,
+   "passenger_id": 15,
+   "seats": 3,
+   "status": "cancelled",
+   "trip_id": 39
+  },
+  {
+   "amount_inr": 760,
+   "created_at": "2026-11-30 16:54:00",
+   "id": 75,
+   "passenger_id": 12,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 47
+  },
+  {
+   "amount_inr": 740,
+   "created_at": "2026-11-30 22:38:00",
+   "id": 76,
+   "passenger_id": 11,
+   "seats": 1,
+   "status": "completed",
+   "trip_id": 46
+  },
+  {
+   "amount_inr": 1680,
+   "created_at": "2026-11-30 14:54:00",
+   "id": 77,
+   "passenger_id": 14,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 30
+  },
+  {
+   "amount_inr": 940,
+   "created_at": "2026-12-01 08:29:00",
+   "id": 78,
+   "passenger_id": 16,
+   "seats": 2,
+   "status": "held",
+   "trip_id": 10
+  },
+  {
+   "amount_inr": 4640,
+   "created_at": "2026-11-30 08:15:00",
+   "id": 79,
+   "passenger_id": 18,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 39
+  },
+  {
+   "amount_inr": 1560,
+   "created_at": "2026-11-30 21:11:00",
+   "id": 80,
+   "passenger_id": 17,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 40
+  },
+  {
+   "amount_inr": 610,
+   "created_at": "2026-11-29 10:31:00",
+   "id": 81,
+   "passenger_id": 20,
+   "seats": 1,
+   "status": "cancelled",
+   "trip_id": 43
+  },
+  {
+   "amount_inr": 2320,
+   "created_at": "2026-11-30 11:23:00",
+   "id": 82,
+   "passenger_id": 5,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 39
+  },
+  {
+   "amount_inr": 3600,
+   "created_at": "2026-11-30 00:57:00",
+   "id": 83,
+   "passenger_id": 12,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 4
+  },
+  {
+   "amount_inr": 1860,
+   "created_at": "2026-11-29 17:39:00",
+   "id": 84,
+   "passenger_id": 14,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 7
+  },
+  {
+   "amount_inr": 2340,
+   "created_at": "2026-11-29 17:33:00",
+   "id": 85,
+   "passenger_id": 9,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 38
+  },
+  {
+   "amount_inr": 560,
+   "created_at": "2026-11-30 08:11:00",
+   "id": 86,
+   "passenger_id": 9,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 22
+  },
+  {
+   "amount_inr": 3000,
+   "created_at": "2026-11-29 22:58:00",
+   "id": 87,
+   "passenger_id": 8,
+   "seats": 2,
+   "status": "completed",
+   "trip_id": 16
+  },
+  {
+   "amount_inr": 760,
+   "created_at": "2026-11-29 21:51:00",
+   "id": 88,
+   "passenger_id": 13,
+   "seats": 1,
+   "status": "completed",
+   "trip_id": 36
+  },
+  {
+   "amount_inr": 3240,
+   "created_at": "2026-11-29 10:47:00",
+   "id": 89,
+   "passenger_id": 20,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 18
+  },
+  {
+   "amount_inr": 960,
+   "created_at": "2026-11-30 03:54:00",
+   "id": 90,
+   "passenger_id": 7,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 8
+  },
+  {
+   "amount_inr": 2800,
+   "created_at": "2026-12-01 06:25:00",
+   "id": 91,
+   "passenger_id": 5,
+   "seats": 4,
+   "status": "completed",
+   "trip_id": 1
+  },
+  {
+   "amount_inr": 2430,
+   "created_at": "2026-11-30 21:48:00",
+   "id": 92,
+   "passenger_id": 19,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 34
+  },
+  {
+   "amount_inr": 1160,
+   "created_at": "2026-12-01 08:57:00",
+   "id": 93,
+   "passenger_id": 10,
+   "seats": 1,
+   "status": "confirmed",
+   "trip_id": 32
+  },
+  {
+   "amount_inr": 6000,
+   "created_at": "2026-11-29 14:55:00",
+   "id": 94,
+   "passenger_id": 6,
+   "seats": 4,
+   "status": "completed",
+   "trip_id": 11
+  },
+  {
+   "amount_inr": 1800,
+   "created_at": "2026-12-01 07:45:00",
+   "id": 95,
+   "passenger_id": 16,
+   "seats": 4,
+   "status": "confirmed",
+   "trip_id": 5
+  },
+  {
+   "amount_inr": 920,
+   "created_at": "2026-11-30 03:14:00",
+   "id": 96,
+   "passenger_id": 11,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 9
+  },
+  {
+   "amount_inr": 390,
+   "created_at": "2026-11-30 02:18:00",
+   "id": 97,
+   "passenger_id": 15,
+   "seats": 1,
+   "status": "cancelled",
+   "trip_id": 24
+  },
+  {
+   "amount_inr": 3040,
+   "created_at": "2026-11-29 09:36:00",
+   "id": 98,
+   "passenger_id": 6,
+   "seats": 4,
+   "status": "completed",
+   "trip_id": 36
+  },
+  {
+   "amount_inr": 2400,
+   "created_at": "2026-12-01 06:01:00",
+   "id": 99,
+   "passenger_id": 14,
+   "seats": 2,
+   "status": "completed",
+   "trip_id": 41
+  },
+  {
+   "amount_inr": 3060,
+   "created_at": "2026-11-29 13:24:00",
+   "id": 100,
+   "passenger_id": 16,
+   "seats": 2,
+   "status": "confirmed",
+   "trip_id": 19
+  },
+  {
+   "amount_inr": 960,
+   "created_at": "2026-12-01 03:21:00",
+   "id": 101,
+   "passenger_id": 9,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 29
+  },
+  {
+   "amount_inr": 960,
+   "created_at": "2026-12-01 05:32:00",
+   "id": 102,
+   "passenger_id": 11,
+   "seats": 2,
+   "status": "completed",
+   "trip_id": 6
+  },
+  {
+   "amount_inr": 600,
+   "created_at": "2026-11-30 07:37:00",
+   "id": 103,
+   "passenger_id": 20,
+   "seats": 2,
+   "status": "completed",
+   "trip_id": 26
+  },
+  {
+   "amount_inr": 1160,
+   "created_at": "2026-12-01 08:36:00",
+   "id": 104,
+   "passenger_id": 16,
+   "seats": 4,
+   "status": "held",
+   "trip_id": 27
+  },
+  {
+   "amount_inr": 930,
+   "created_at": "2026-12-01 08:09:00",
+   "id": 105,
+   "passenger_id": 14,
+   "seats": 3,
+   "status": "held",
+   "trip_id": 25
+  },
+  {
+   "amount_inr": 1130,
+   "created_at": "2026-12-01 08:20:00",
+   "id": 106,
+   "passenger_id": 5,
+   "seats": 1,
+   "status": "held",
+   "trip_id": 33
+  },
+  {
+   "amount_inr": 4680,
+   "created_at": "2026-12-01 08:21:00",
+   "id": 107,
+   "passenger_id": 11,
+   "seats": 4,
+   "status": "held",
+   "trip_id": 44
+  },
+  {
+   "amount_inr": 2220,
+   "created_at": "2026-11-29 21:57:00",
+   "id": 108,
+   "passenger_id": 15,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 48
+  },
+  {
+   "amount_inr": 2280,
+   "created_at": "2026-11-29 18:26:00",
+   "id": 109,
+   "passenger_id": 11,
+   "seats": 3,
+   "status": "completed",
+   "trip_id": 36
+  },
+  {
+   "amount_inr": 930,
+   "created_at": "2026-11-29 19:53:00",
+   "id": 110,
+   "passenger_id": 17,
+   "seats": 3,
+   "status": "confirmed",
+   "trip_id": 25
+  }
+ ],
+ "demo_password": "SeatDesk@2026",
+ "desk_now": "2026-12-01 09:00:00",
+ "ledger": [
+  {
+   "amount_inr": 1520,
+   "booking_id": 1,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1160,
+   "booking_id": 2,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1480,
+   "booking_id": 3,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 740,
+   "booking_id": 4,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 370,
+   "booking_id": 4,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 780,
+   "booking_id": 5,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 560,
+   "booking_id": 7,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 760,
+   "booking_id": 9,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 840,
+   "booking_id": 10,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2400,
+   "booking_id": 12,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1380,
+   "booking_id": 13,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 690,
+   "booking_id": 13,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 3480,
+   "booking_id": 15,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1160,
+   "booking_id": 16,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1490,
+   "booking_id": 17,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 745,
+   "booking_id": 17,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 2260,
+   "booking_id": 18,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 4470,
+   "booking_id": 19,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3510,
+   "booking_id": 20,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 6120,
+   "booking_id": 21,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3510,
+   "booking_id": 22,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1560,
+   "booking_id": 24,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 310,
+   "booking_id": 26,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1920,
+   "booking_id": 27,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1860,
+   "booking_id": 29,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3480,
+   "booking_id": 31,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3240,
+   "booking_id": 32,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1620,
+   "booking_id": 32,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 2440,
+   "booking_id": 33,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 4400,
+   "booking_id": 34,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2200,
+   "booking_id": 34,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 3240,
+   "booking_id": 35,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2760,
+   "booking_id": 36,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3200,
+   "booking_id": 37,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3040,
+   "booking_id": 39,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1320,
+   "booking_id": 40,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3390,
+   "booking_id": 41,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1130,
+   "booking_id": 42,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2340,
+   "booking_id": 44,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1170,
+   "booking_id": 44,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 1860,
+   "booking_id": 45,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 780,
+   "booking_id": 46,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3080,
+   "booking_id": 48,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 640,
+   "booking_id": 49,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3480,
+   "booking_id": 50,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1740,
+   "booking_id": 50,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 6000,
+   "booking_id": 51,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1830,
+   "booking_id": 52,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 780,
+   "booking_id": 54,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 390,
+   "booking_id": 54,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 2310,
+   "booking_id": 56,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3600,
+   "booking_id": 57,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2980,
+   "booking_id": 59,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 780,
+   "booking_id": 60,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1620,
+   "booking_id": 61,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1800,
+   "booking_id": 62,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1780,
+   "booking_id": 64,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1280,
+   "booking_id": 65,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1490,
+   "booking_id": 66,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3600,
+   "booking_id": 67,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1800,
+   "booking_id": 67,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 4640,
+   "booking_id": 68,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3240,
+   "booking_id": 69,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 930,
+   "booking_id": 70,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3680,
+   "booking_id": 71,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1880,
+   "booking_id": 72,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 300,
+   "booking_id": 73,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3480,
+   "booking_id": 74,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1740,
+   "booking_id": 74,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 760,
+   "booking_id": 75,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 740,
+   "booking_id": 76,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1680,
+   "booking_id": 77,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 4640,
+   "booking_id": 79,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1560,
+   "booking_id": 80,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 610,
+   "booking_id": 81,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 305,
+   "booking_id": 81,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 2320,
+   "booking_id": 82,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3600,
+   "booking_id": 83,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1860,
+   "booking_id": 84,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2340,
+   "booking_id": 85,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 560,
+   "booking_id": 86,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3000,
+   "booking_id": 87,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 760,
+   "booking_id": 88,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3240,
+   "booking_id": 89,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 960,
+   "booking_id": 90,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2800,
+   "booking_id": 91,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2430,
+   "booking_id": 92,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1160,
+   "booking_id": 93,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 6000,
+   "booking_id": 94,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 1800,
+   "booking_id": 95,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 920,
+   "booking_id": 96,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 390,
+   "booking_id": 97,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 195,
+   "booking_id": 97,
+   "entry_type": "refund"
+  },
+  {
+   "amount_inr": 3040,
+   "booking_id": 98,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2400,
+   "booking_id": 99,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 3060,
+   "booking_id": 100,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 960,
+   "booking_id": 101,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 960,
+   "booking_id": 102,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 600,
+   "booking_id": 103,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2220,
+   "booking_id": 108,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 2280,
+   "booking_id": 109,
+   "entry_type": "charge"
+  },
+  {
+   "amount_inr": 930,
+   "booking_id": 110,
+   "entry_type": "charge"
+  }
+ ],
+ "routes": [
+  {
+   "destination": "Chennai",
+   "distance_km": 346,
+   "id": 1,
+   "origin": "Bengaluru"
+  },
+  {
+   "destination": "Bengaluru",
+   "distance_km": 346,
+   "id": 2,
+   "origin": "Chennai"
+  },
+  {
+   "destination": "Hyderabad",
+   "distance_km": 570,
+   "id": 3,
+   "origin": "Bengaluru"
+  },
+  {
+   "destination": "Bengaluru",
+   "distance_km": 570,
+   "id": 4,
+   "origin": "Hyderabad"
+  },
+  {
+   "destination": "Mumbai",
+   "distance_km": 150,
+   "id": 5,
+   "origin": "Pune"
+  },
+  {
+   "destination": "Pune",
+   "distance_km": 150,
+   "id": 6,
+   "origin": "Mumbai"
+  },
+  {
+   "destination": "Goa",
+   "distance_km": 590,
+   "id": 7,
+   "origin": "Mumbai"
+  },
+  {
+   "destination": "Mumbai",
+   "distance_km": 590,
+   "id": 8,
+   "origin": "Goa"
+  },
+  {
+   "destination": "Goa",
+   "distance_km": 450,
+   "id": 9,
+   "origin": "Pune"
+  },
+  {
+   "destination": "Pune",
+   "distance_km": 560,
+   "id": 10,
+   "origin": "Hyderabad"
+  }
+ ],
+ "trips": [
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 700,
+   "id": 1,
+   "operator": "Coastline Express",
+   "route_id": 1,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 920,
+   "id": 2,
+   "operator": "Highway Kings",
+   "route_id": 1,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 690,
+   "id": 3,
+   "operator": "Coastline Express",
+   "route_id": 1,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 900,
+   "id": 4,
+   "operator": "Highway Kings",
+   "route_id": 1,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 450,
+   "id": 5,
+   "operator": "Coastline Express",
+   "route_id": 1,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 480,
+   "id": 6,
+   "operator": "Coastline Express",
+   "route_id": 2,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 930,
+   "id": 7,
+   "operator": "Highway Kings",
+   "route_id": 2,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 480,
+   "id": 8,
+   "operator": "Coastline Express",
+   "route_id": 2,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 460,
+   "id": 9,
+   "operator": "Highway Kings",
+   "route_id": 2,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 470,
+   "id": 10,
+   "operator": "Coastline Express",
+   "route_id": 2,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 1500,
+   "id": 11,
+   "operator": "Coastline Express",
+   "route_id": 3,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 770,
+   "id": 12,
+   "operator": "Highway Kings",
+   "route_id": 3,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 1090,
+   "id": 13,
+   "operator": "Coastline Express",
+   "route_id": 3,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 1130,
+   "id": 14,
+   "operator": "Highway Kings",
+   "route_id": 3,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 1490,
+   "id": 15,
+   "operator": "Coastline Express",
+   "route_id": 3,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 1500,
+   "id": 16,
+   "operator": "Coastline Express",
+   "route_id": 4,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 750,
+   "id": 17,
+   "operator": "Highway Kings",
+   "route_id": 4,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 1080,
+   "id": 18,
+   "operator": "Coastline Express",
+   "route_id": 4,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 1530,
+   "id": 19,
+   "operator": "Highway Kings",
+   "route_id": 4,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 1120,
+   "id": 20,
+   "operator": "Coastline Express",
+   "route_id": 4,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 330,
+   "id": 21,
+   "operator": "Coastline Express",
+   "route_id": 5,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 280,
+   "id": 22,
+   "operator": "Highway Kings",
+   "route_id": 5,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 280,
+   "id": 23,
+   "operator": "Coastline Express",
+   "route_id": 5,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 390,
+   "id": 24,
+   "operator": "Highway Kings",
+   "route_id": 5,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 310,
+   "id": 25,
+   "operator": "Coastline Express",
+   "route_id": 5,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 300,
+   "id": 26,
+   "operator": "Coastline Express",
+   "route_id": 6,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 290,
+   "id": 27,
+   "operator": "Highway Kings",
+   "route_id": 6,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 390,
+   "id": 28,
+   "operator": "Coastline Express",
+   "route_id": 6,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 320,
+   "id": 29,
+   "operator": "Highway Kings",
+   "route_id": 6,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 420,
+   "id": 30,
+   "operator": "Coastline Express",
+   "route_id": 6,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 1170,
+   "id": 31,
+   "operator": "Coastline Express",
+   "route_id": 7,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 1160,
+   "id": 32,
+   "operator": "Highway Kings",
+   "route_id": 7,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 1130,
+   "id": 33,
+   "operator": "Coastline Express",
+   "route_id": 7,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 810,
+   "id": 34,
+   "operator": "Highway Kings",
+   "route_id": 7,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 800,
+   "id": 35,
+   "operator": "Coastline Express",
+   "route_id": 7,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 760,
+   "id": 36,
+   "operator": "Coastline Express",
+   "route_id": 8,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 1160,
+   "id": 37,
+   "operator": "Highway Kings",
+   "route_id": 8,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 780,
+   "id": 38,
+   "operator": "Coastline Express",
+   "route_id": 8,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 1160,
+   "id": 39,
+   "operator": "Highway Kings",
+   "route_id": 8,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 780,
+   "id": 40,
+   "operator": "Coastline Express",
+   "route_id": 8,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 1200,
+   "id": 41,
+   "operator": "Coastline Express",
+   "route_id": 9,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 620,
+   "id": 42,
+   "operator": "Highway Kings",
+   "route_id": 9,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 610,
+   "id": 43,
+   "operator": "Coastline Express",
+   "route_id": 9,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 1170,
+   "id": 44,
+   "operator": "Highway Kings",
+   "route_id": 9,
+   "total_seats": 30
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 890,
+   "id": 45,
+   "operator": "Coastline Express",
+   "route_id": 9,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-11-30 20:30:00",
+   "fare_inr": 740,
+   "id": 46,
+   "operator": "Coastline Express",
+   "route_id": 10,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-01 18:00:00",
+   "fare_inr": 760,
+   "id": 47,
+   "operator": "Highway Kings",
+   "route_id": 10,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "Non-AC Seater",
+   "departure_at": "2026-12-02 06:15:00",
+   "fare_inr": 740,
+   "id": 48,
+   "operator": "Coastline Express",
+   "route_id": 10,
+   "total_seats": 44
+  },
+  {
+   "bus_type": "AC Seater",
+   "departure_at": "2026-12-02 21:45:00",
+   "fare_inr": 1100,
+   "id": 49,
+   "operator": "Highway Kings",
+   "route_id": 10,
+   "total_seats": 40
+  },
+  {
+   "bus_type": "AC Sleeper",
+   "departure_at": "2026-12-03 10:00:00",
+   "fare_inr": 1480,
+   "id": 50,
+   "operator": "Coastline Express",
+   "route_id": 10,
+   "total_seats": 30
+  }
+ ],
+ "users": [
+  {
+   "email": "ops.manager@seatdesk.test",
+   "full_name": "Ops Manager",
+   "id": 1,
+   "role": "operator"
+  },
+  {
+   "email": "ops.lead@seatdesk.test",
+   "full_name": "Ops Lead",
+   "id": 2,
+   "role": "operator"
+  },
+  {
+   "email": "conductor.one@seatdesk.test",
+   "full_name": "Conductor One",
+   "id": 3,
+   "role": "conductor"
+  },
+  {
+   "email": "conductor.two@seatdesk.test",
+   "full_name": "Conductor Two",
+   "id": 4,
+   "role": "conductor"
+  },
+  {
+   "email": "aarav@mail.test",
+   "full_name": "Aarav Rao",
+   "id": 5,
+   "role": "passenger"
+  },
+  {
+   "email": "diya@mail.test",
+   "full_name": "Diya Rao",
+   "id": 6,
+   "role": "passenger"
+  },
+  {
+   "email": "kabir@mail.test",
+   "full_name": "Kabir Rao",
+   "id": 7,
+   "role": "passenger"
+  },
+  {
+   "email": "meera@mail.test",
+   "full_name": "Meera Rao",
+   "id": 8,
+   "role": "passenger"
+  },
+  {
+   "email": "rohan@mail.test",
+   "full_name": "Rohan Rao",
+   "id": 9,
+   "role": "passenger"
+  },
+  {
+   "email": "isha@mail.test",
+   "full_name": "Isha Rao",
+   "id": 10,
+   "role": "passenger"
+  },
+  {
+   "email": "vivaan@mail.test",
+   "full_name": "Vivaan Rao",
+   "id": 11,
+   "role": "passenger"
+  },
+  {
+   "email": "anaya@mail.test",
+   "full_name": "Anaya Rao",
+   "id": 12,
+   "role": "passenger"
+  },
+  {
+   "email": "arjun@mail.test",
+   "full_name": "Arjun Rao",
+   "id": 13,
+   "role": "passenger"
+  },
+  {
+   "email": "saanvi@mail.test",
+   "full_name": "Saanvi Rao",
+   "id": 14,
+   "role": "passenger"
+  },
+  {
+   "email": "dev@mail.test",
+   "full_name": "Dev Rao",
+   "id": 15,
+   "role": "passenger"
+  },
+  {
+   "email": "tara@mail.test",
+   "full_name": "Tara Rao",
+   "id": 16,
+   "role": "passenger"
+  },
+  {
+   "email": "ishaan@mail.test",
+   "full_name": "Ishaan Rao",
+   "id": 17,
+   "role": "passenger"
+  },
+  {
+   "email": "riya@mail.test",
+   "full_name": "Riya Rao",
+   "id": 18,
+   "role": "passenger"
+  },
+  {
+   "email": "nikhil@mail.test",
+   "full_name": "Nikhil Rao",
+   "id": 19,
+   "role": "passenger"
+  },
+  {
+   "email": "pooja@mail.test",
+   "full_name": "Pooja Rao",
+   "id": 20,
+   "role": "passenger"
+  }
+ ]
+}
