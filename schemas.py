@@ -1,4 +1,6 @@
 """Pydantic request and response shapes."""
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -51,3 +53,49 @@ class TripPage(BaseModel):
     total: int
     page: int
     limit: int
+
+class BookingCreate(BaseModel):
+    trip_id: int
+    seats: int = Field(ge=1, le=6)
+
+
+class BookingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    trip_id: int
+    passenger_id: int
+    seats: int
+    amount_inr: int
+    status: str
+    created_at: str
+
+
+class BookingPage(BaseModel):
+    items: list[BookingOut]
+    total: int
+    page: int
+    limit: int
+
+
+class StatusUpdate(BaseModel):
+    # any other value gives a 422
+    status: Literal["boarded", "completed"]
+
+
+class CancelOut(BaseModel):
+    id: int
+    status: str
+    refund_inr: int
+
+
+class OperatorSummary(BaseModel):
+    revenue_inr: int
+    bookings_by_status: dict[str, int]
+    busiest_route: str | None
+    busiest_route_seats: int
+
+
+class ReleaseOut(BaseModel):
+    released: int
+    booking_ids: list[int]

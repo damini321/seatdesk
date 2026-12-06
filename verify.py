@@ -12,6 +12,9 @@ from fastapi.testclient import TestClient
 
 from main import app
 
+import logging
+logging.disable(logging.INFO)
+
 client = TestClient(app)
 failures = 0
 
