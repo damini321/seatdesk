@@ -124,4 +124,42 @@ check("W18 summary after release", j["revenue_inr"] == 182705 and j["bookings_by
     "confirmed": 62, "cancelled": 30, "held": 2, "completed": 16}
     and j["busiest_route"] == "Goa to Mumbai" and j["busiest_route_seats"] == 34, j)
 
+# ---- W19 to W21: creating bookings ----
+aarav = auth("aarav@mail.test")
+r = client.post("/bookings", json={"trip_id": 22, "seats": 3}, headers=aarav)
+check("W19 create booking", r.status_code == 201 and r.json() == {
+    "id": 111, "trip_id": 22, "passenger_id": 5, "seats": 3, "amount_inr": 840,
+    "status": "held", "created_at": "2026-12-01 09:00:00"}, r.text)
+with open("notifications.log", encoding="utf-8") as f:
+    check("W19 notifications.log line", any(line.startswith("booking 111:") for line in f))
+check("W19 seats_left 32", client.get("/trips/22").json()["seats_left"] == 32)
+
+check("W20 seats 0 -> 422", client.post("/bookings", json={"trip_id": 22, "seats": 0}, headers=aarav).status_code == 422)
+check("W20 seats 7 -> 422", client.post("/bookings", json={"trip_id": 22, "seats": 7}, headers=aarav).status_code == 422)
+check("W20 trip 999 -> 404", client.post("/bookings", json={"trip_id": 999, "seats": 1}, headers=aarav).status_code == 404)
+check("W20 departed trip -> 400", client.post("/bookings", json={"trip_id": 1, "seats": 1}, headers=aarav).status_code == 400)
+check("W20 operator -> 403", client.post("/bookings", json={"trip_id": 22, "seats": 1}, headers=ops).status_code == 403)
+check("W20 no token -> 401", client.post("/bookings", json={"trip_id": 22, "seats": 1}).status_code == 401)
+
+new_ids = []
+for _ in range(4):
+    r = client.post("/bookings", json={"trip_id": 15, "seats": 6}, headers=aarav)
+    new_ids.append((r.status_code, r.json().get("id"), r.json().get("amount_inr")))
+check("W21 four bookings of 6 seats", new_ids == [(201, 112, 8940), (201, 113, 8940), (201, 114, 8940), (201, 115, 8940)], new_ids)
+check("W21 trip 15 seats_left 0", client.get("/trips/15").json()["seats_left"] == 0)
+r = client.post("/bookings", json={"trip_id": 15, "seats": 1}, headers=aarav)
+check("W21 sold out -> 400, message says 0", r.status_code == 400 and "0 seats" in r.json()["detail"], r.text)
+
+# ---- W22 to W23: payment ----
+diya = auth("diya@mail.test")
+check("W22 pay as non-owner -> 403", client.post("/bookings/111/pay", headers=diya).status_code == 403)
+r = client.post("/bookings/111/pay", headers=aarav)
+check("W22 pay as owner -> confirmed", r.status_code == 200 and r.json()["status"] == "confirmed", r.text)
+check("W22 pay again -> 400", client.post("/bookings/111/pay", headers=aarav).status_code == 400)
+
+j = summary().json()
+check("W23 summary", j["revenue_inr"] == 183545 and j["bookings_by_status"] == {
+    "confirmed": 63, "cancelled": 30, "held": 6, "completed": 16}
+    and j["busiest_route"] == "Bengaluru to Hyderabad" and j["busiest_route_seats"] == 47, j)
+
 print("\nDONE:", "all checks passed" if failures == 0 else f"{failures} check(s) failed")

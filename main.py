@@ -199,3 +199,91 @@ def release_stale_holds(
         booking.status = "cancelled"                  # no ledger row: it was never charged
     db.commit()
     return {"released": len(stale), "booking_ids": [b.id for b in stale]}
+
+
+# ---------- helpers for bookings ----------
+
+def write_notification(booking_id: int, trip_id: int, seats: int):
+    """Runs AFTER the response is sent (background task)."""
+    with open("notifications.log", "a", encoding="utf-8") as f:
+        f.write(f"booking {booking_id}: {seats} seat(s) held on trip {trip_id}\n")
+
+
+def get_booking_or_404(db: Session, booking_id: int) -> models.Booking:
+    booking = db.get(models.Booking, booking_id)
+    if booking is None:
+        raise HTTPException(status_code=404, detail="Booking not found")
+    return booking
+
+
+def get_own_booking(db: Session, booking_id: int, user: models.User) -> models.Booking:
+    booking = get_booking_or_404(db, booking_id)
+    if booking.passenger_id != user.id:
+        raise HTTPException(status_code=403, detail="This is not your booking")
+    return booking
+
+
+# ---------- endpoints: bookings ----------
+
+@app.post("/bookings", response_model=schemas.BookingOut, status_code=201)
+def create_booking(
+    body: schemas.BookingCreate,
+    background_tasks: BackgroundTasks,
+    user: models.User = Depends(require_roles("passenger")),
+    db: Session = Depends(get_db),
+):
+    row = db.execute(trip_select().where(models.Trip.id == body.trip_id)).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Trip not found")
+    trip, _, _, seats_left = row
+    if trip.departure_at < DESK_NOW:
+        raise HTTPException(status_code=400, detail="This trip has already departed")
+    if body.seats > seats_left:
+        raise HTTPException(status_code=400, detail=f"Not enough seats: {seats_left} seats left")
+    booking = models.Booking(
+        trip_id=trip.id,
+        passenger_id=user.id,
+        seats=body.seats,
+        amount_inr=body.seats * trip.fare_inr,   # the server decides the price
+        status="held",
+        created_at=DESK_NOW,
+    )
+    db.add(booking)
+    db.commit()
+    db.refresh(booking)
+    background_tasks.add_task(write_notification, booking.id, trip.id, booking.seats)
+    return booking
+
+
+@app.get("/bookings", response_model=schemas.BookingPage)
+def list_bookings(
+    status: str | None = None,
+    page: int = Query(1, ge=1),
+    limit: int = Query(10, ge=1, le=50),
+    user: models.User = Depends(require_roles("passenger", "operator")),
+    db: Session = Depends(get_db),
+):
+    stmt = select(models.Booking)
+    if user.role == "passenger":                      # passengers see only their own
+        stmt = stmt.where(models.Booking.passenger_id == user.id)
+    if status:
+        stmt = stmt.where(models.Booking.status == status)
+    total = db.scalar(select(func.count()).select_from(stmt.subquery()))
+    items = db.scalars(stmt.order_by(models.Booking.id).offset((page - 1) * limit).limit(limit)).all()
+    return {"items": items, "total": total, "page": page, "limit": limit}
+
+
+@app.post("/bookings/{booking_id}/pay", response_model=schemas.BookingOut)
+def pay_booking(
+    booking_id: int,
+    user: models.User = Depends(require_roles("passenger")),
+    db: Session = Depends(get_db),
+):
+    booking = get_own_booking(db, booking_id, user)
+    if booking.status != "held":
+        raise HTTPException(status_code=400, detail="Only a held booking can be paid")
+    booking.status = "confirmed"
+    db.add(models.Ledger(booking_id=booking.id, entry_type="charge", amount_inr=booking.amount_inr))
+    db.commit()
+    db.refresh(booking)
+    return booking
