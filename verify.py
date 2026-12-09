@@ -269,4 +269,18 @@ for budget, expected in ((1000, p1000), (1500, p1500)):
     check(f"C1 budget {budget} nested", nested == (expected, 1225), nested)
     check(f"C1 budget {budget} hashed", hashed == (expected, 50), hashed)
 
+# ---- Part C2: combined timetable ----
+url = "/routes/1/timetable?operator_a=Coastline Express&operator_b=Highway Kings"
+r = client.get(url)
+check("C2 route 1 merged", r.status_code == 200 and [x["trip_id"] for x in r.json()] == [2, 3, 4, 5]
+      and [x["operator"] for x in r.json()] == ["Highway Kings", "Coastline Express", "Highway Kings", "Coastline Express"]
+      and [x["departure_at"] for x in r.json()] == ["2026-12-01 18:00:00", "2026-12-02 06:15:00",
+                                                    "2026-12-02 21:45:00", "2026-12-03 10:00:00"], r.text)
+swapped = client.get("/routes/1/timetable?operator_a=Highway Kings&operator_b=Coastline Express")
+check("C2 swapped parameters give the same list", swapped.json() == r.json(), swapped.text)
+r = client.get("/routes/1/timetable?operator_a=Highway Kings&operator_b=Nobody")
+check("C2 unknown operator", r.status_code == 200 and [x["trip_id"] for x in r.json()] == [2, 4], r.text)
+check("C2 route 999 -> 404", client.get("/routes/999/timetable?operator_a=a&operator_b=b").status_code == 404)
+check("C2 missing parameter -> 422", client.get("/routes/1/timetable?operator_a=Highway Kings").status_code == 422)
+
 print("\nDONE:", "all checks passed" if failures == 0 else f"{failures} check(s) failed")

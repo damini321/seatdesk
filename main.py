@@ -13,6 +13,7 @@ import schemas
 from db import get_db
 from security import create_token, get_current_user, hash_password, require_roles, verify_password
 from seed_data import DESK_NOW, FMT
+from algo import merge_sorted
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("seatdesk")
@@ -335,3 +336,25 @@ def cancel_booking(
     booking.status = "cancelled"
     db.commit()
     return {"id": booking.id, "status": "cancelled", "refund_inr": refund}
+
+
+# ---------- endpoint: combined timetable (Part C2) ----------
+
+@app.get("/routes/{route_id}/timetable", response_model=list[schemas.TimetableItem])
+def route_timetable(
+    route_id: int,
+    operator_a: str = Query(...),
+    operator_b: str = Query(...),
+    db: Session = Depends(get_db),
+):
+    if db.get(models.Route, route_id) is None:
+        raise HTTPException(status_code=404, detail="Route not found")
+    trips = db.scalars(
+        select(models.Trip)
+        .where(models.Trip.route_id == route_id, models.Trip.departure_at >= DESK_NOW)
+        .order_by(models.Trip.departure_at, models.Trip.id)
+    ).all()
+    list_a = [t for t in trips if t.operator == operator_a]   # an unknown operator gives an empty list
+    list_b = [t for t in trips if t.operator == operator_b]
+    merged = merge_sorted(list_a, list_b, key=lambda t: t.departure_at)
+    return [{"trip_id": t.id, "operator": t.operator, "departure_at": t.departure_at} for t in merged]
