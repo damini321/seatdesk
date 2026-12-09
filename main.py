@@ -13,7 +13,9 @@ import schemas
 from db import get_db
 from security import create_token, get_current_user, hash_password, require_roles, verify_password
 from seed_data import DESK_NOW, FMT
-from algo import merge_sorted
+from advisories import ADVISORIES
+from algo import cosine_similarity, merge_sorted
+from mock_llm import mock_embed
 from llm_client import LLMError, extract_trip_query
 
 logging.basicConfig(level=logging.INFO)
@@ -374,3 +376,22 @@ def ai_search(body: schemas.AISearchRequest, db: Session = Depends(get_db)):
     total = db.scalar(select(func.count()).select_from(stmt.subquery()))
     rows = db.execute(stmt.order_by(models.Trip.id).limit(5)).all()    # first 5 matches
     return {"parsed": parsed, "total": total, "trips": [row_to_item(r) for r in rows]}
+
+# ---------- endpoint: policy search (Part C4) ----------
+
+# Each advisory is turned into a vector once, from title + " " + text.
+ADVISORY_VECTORS = [(a, mock_embed(a["title"] + " " + a["text"])) for a in ADVISORIES]
+
+
+@app.get("/advisories/search", response_model=list[schemas.AdvisoryHit])
+def search_advisories(
+    q: str = Query(..., min_length=3),
+    top_k: int = Query(3, ge=1, le=8),
+):
+    query_vector = mock_embed(q)
+    scored = [
+        {"id": a["id"], "title": a["title"], "score": round(cosine_similarity(query_vector, vec), 4)}
+        for a, vec in ADVISORY_VECTORS
+    ]
+    scored.sort(key=lambda hit: (-hit["score"], hit["id"]))   # best score first, ties by id
+    return scored[:top_k]

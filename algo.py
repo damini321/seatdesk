@@ -66,3 +66,15 @@ def pairs_for_budget_hashed(fares, budget):
         earlier.setdefault(fare, []).append(j)
     pairs.sort()
     return pairs, lookups
+
+import math
+
+
+def cosine_similarity(a, b):
+    """Dot product divided by the product of the magnitudes; 0.0 if either magnitude is 0."""
+    dot = sum(x * y for x, y in zip(a, b))
+    mag_a = math.sqrt(sum(x * x for x in a))
+    mag_b = math.sqrt(sum(y * y for y in b))
+    if mag_a == 0 or mag_b == 0:
+        return 0.0
+    return dot / (mag_a * mag_b)

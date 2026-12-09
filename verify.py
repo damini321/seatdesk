@@ -307,4 +307,29 @@ check("C3 'Delhi to Jaipur under 500' -> 502",
       client.post("/ai/search", json={"query": "Delhi to Jaipur under 500"}).status_code == 502)
 check("C3 invalid body -> 422", client.post("/ai/search", json={}).status_code == 422)
 
+# ---- Part C4: policy search ----
+import math
+from algo import cosine_similarity
+
+for a, b, expected in (([1, 0], [1, 0], 1.0), ([1, 0], [0, 1], 0.0), ([0, 0], [1, 1], 0.0),
+                       ([1, 2, 3], [2, 4, 6], 1.0), ([1, 1, 0], [1, 0, 1], 0.5)):
+    got = cosine_similarity(a, b)
+    check(f"C4 cosine_similarity({a}, {b})", math.isclose(got, expected, abs_tol=1e-9), got)
+
+advisory_cases = [
+    ("refund for cancelling a ticket", [(1, 0.4042), (3, 0.3397), (8, 0.2981)]),
+    ("luggage kg allowance", [(2, 0.6236), (6, 0.2722), (3, 0.2265)]),
+    ("pay seat hold within minutes", [(5, 0.6025), (7, 0.2683), (3, 0.2631)]),
+    ("child ticket", [(7, 0.4243), (3, 0.2774), (8, 0.1826)]),
+]
+for q, expected in advisory_cases:
+    r = client.get("/advisories/search", params={"q": q, "top_k": 3})
+    j = r.json()
+    ok = (r.status_code == 200 and [h["id"] for h in j] == [e[0] for e in expected]
+          and all(abs(h["score"] - e[1]) <= 0.0005 for h, e in zip(j, expected)))
+    check(f"C4 '{q}'", ok, r.text[:300])
+
+check("C4 q too short -> 422", client.get("/advisories/search?q=ab").status_code == 422)
+check("C4 top_k 9 -> 422", client.get("/advisories/search?q=refund&top_k=9").status_code == 422)
+
 print("\nDONE:", "all checks passed" if failures == 0 else f"{failures} check(s) failed")

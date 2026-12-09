@@ -120,3 +120,8 @@ class AISearchOut(BaseModel):
     parsed: TripQuery
     total: int
     trips: list[TripOut]
+
+class AdvisoryHit(BaseModel):
+    id: int
+    title: str
+    score: float
