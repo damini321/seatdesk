@@ -104,3 +104,19 @@ class TimetableItem(BaseModel):
     trip_id: int
     operator: str
     departure_at: str
+
+class TripQuery(BaseModel):
+    origin: str | None = None
+    destination: str | None = None
+    max_fare_inr: int | None = None
+    bus_type: str | None = None
+
+
+class AISearchRequest(BaseModel):
+    query: str
+
+
+class AISearchOut(BaseModel):
+    parsed: TripQuery
+    total: int
+    trips: list[TripOut]

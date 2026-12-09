@@ -283,4 +283,28 @@ check("C2 unknown operator", r.status_code == 200 and [x["trip_id"] for x in r.j
 check("C2 route 999 -> 404", client.get("/routes/999/timetable?operator_a=a&operator_b=b").status_code == 404)
 check("C2 missing parameter -> 422", client.get("/routes/1/timetable?operator_a=Highway Kings").status_code == 422)
 
+# ---- Part C3: free-text trip search ----
+ai_cases = [
+    ("Pune to Goa under 800",
+     {"origin": "Pune", "destination": "Goa", "max_fare_inr": 800, "bus_type": None}, 2, [42, 43]),
+    ("I need an AC sleeper from Mumbai to Goa below INR 1,200",
+     {"origin": "Mumbai", "destination": "Goa", "max_fare_inr": 1200, "bus_type": "AC Sleeper"}, 0, []),
+    ("non ac bus Hyderabad to Pune",
+     {"origin": "Hyderabad", "destination": "Pune", "max_fare_inr": None, "bus_type": "Non-AC Seater"}, 2, [47, 48]),
+    ("anything leaving Chennai",
+     {"origin": "Chennai", "destination": None, "max_fare_inr": None, "bus_type": None}, 4, [7, 8, 9, 10]),
+    ("cheap bus to Bengaluru within 600 rupees",
+     {"origin": None, "destination": "Bengaluru", "max_fare_inr": 600, "bus_type": None}, 3, [8, 9, 10]),
+]
+for text, parsed, total, trip_ids in ai_cases:
+    r = client.post("/ai/search", json={"query": text})
+    j = r.json()
+    check(f"C3 '{text}'", r.status_code == 200 and j["parsed"] == parsed and j["total"] == total
+          and [t["id"] for t in j["trips"]] == trip_ids, r.text[:300])
+
+check("C3 'hello there' -> 502", client.post("/ai/search", json={"query": "hello there"}).status_code == 502)
+check("C3 'Delhi to Jaipur under 500' -> 502",
+      client.post("/ai/search", json={"query": "Delhi to Jaipur under 500"}).status_code == 502)
+check("C3 invalid body -> 422", client.post("/ai/search", json={}).status_code == 422)
+
 print("\nDONE:", "all checks passed" if failures == 0 else f"{failures} check(s) failed")

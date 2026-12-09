@@ -14,6 +14,7 @@ from db import get_db
 from security import create_token, get_current_user, hash_password, require_roles, verify_password
 from seed_data import DESK_NOW, FMT
 from algo import merge_sorted
+from llm_client import LLMError, extract_trip_query
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("seatdesk")
@@ -358,3 +359,18 @@ def route_timetable(
     list_b = [t for t in trips if t.operator == operator_b]
     merged = merge_sorted(list_a, list_b, key=lambda t: t.departure_at)
     return [{"trip_id": t.id, "operator": t.operator, "departure_at": t.departure_at} for t in merged]
+
+# ---------- endpoint: free-text trip search (Part C3) ----------
+
+@app.post("/ai/search", response_model=schemas.AISearchOut)
+def ai_search(body: schemas.AISearchRequest, db: Session = Depends(get_db)):
+    try:
+        parsed = extract_trip_query(body.query)
+    except LLMError:
+        raise HTTPException(status_code=502, detail="Could not understand the request")
+    # Same filters as GET /trips: case-insensitive exact match, fare at or below, future trips only.
+    stmt = filter_trips(trip_select(), parsed.origin, parsed.destination,
+                        parsed.bus_type, parsed.max_fare_inr)
+    total = db.scalar(select(func.count()).select_from(stmt.subquery()))
+    rows = db.execute(stmt.order_by(models.Trip.id).limit(5)).all()    # first 5 matches
+    return {"parsed": parsed, "total": total, "trips": [row_to_item(r) for r in rows]}
