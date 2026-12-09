@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeatDesk</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">SeatDesk <span class="tagline">Corridor booking desk</span></div>
+    <form id="login-form" class="login-form">
+      <label for="email" class="visually-hidden">Email</label>
+      <input type="text" id="email" placeholder="Email" autocomplete="username">
+      <label for="password" class="visually-hidden">Password</label>
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+      <button type="submit" class="btn btn-accent">Sign in</button>
+    </form>
+  </nav>
+
+  <header class="hero">
+    <h1>Find your seat, hold it in one tap</h1>
+    <p>Live seats left on every intercity trip.</p>
+  </header>
+
+  <main class="content">
+    <form id="search-form" class="search-form">
+      <div class="field">
+        <label for="origin">From</label>
+        <input type="text" id="origin" placeholder="e.g. Pune">
+      </div>
+      <div class="field">
+        <label for="destination">To</label>
+        <input type="text" id="destination" placeholder="e.g. Goa">
+      </div>
+      <div class="field">
+        <label for="max-fare">Max fare (INR)</label>
+        <input type="text" id="max-fare" placeholder="e.g. 800">
+      </div>
+      <button type="submit" class="btn btn-primary">Search trips</button>
+    </form>
+
+    <p id="message"></p>
+
+    <div id="trip-list"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
