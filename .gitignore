@@ -4,3 +4,5 @@ notifications.log
 __pycache__/
 .venv/
 seed.json
+evidence.py
+*_output.txt
