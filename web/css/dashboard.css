@@ -1,0 +1,145 @@
+/* dashboard.css: styles for register.html and dashboard.html (same palette as style.css). */
+.hidden { display: none !important; }
+
+.auth-split {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+
+.auth-pitch {
+  flex: 1;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 64px 48px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.auth-pitch h1 { margin: 0; font-size: 40px; line-height: 1.15; }
+.auth-pitch p { margin: 0; max-width: 420px; font-size: 16px; color: #b8c2db; }
+
+.auth-panel {
+  flex: 1;
+  min-width: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(20, 33, 61, 0.08);
+}
+
+.auth-card h2 { margin: 0; font-size: 24px; }
+.auth-card input { width: 100%; }
+.auth-note { margin: 0; font-size: 14px; color: var(--muted); }
+.auth-note a { color: var(--red); font-weight: 600; }
+
+.signin-wrap { display: flex; justify-content: center; padding-top: 24px; }
+
+.nav-user { display: flex; align-items: center; gap: 16px; }
+.btn-small { height: 36px; padding: 0 16px; }
+
+
+/* ---------- dashboard home: navbar buttons, seats dropdown, login popup ---------- */
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #6b7aa3;
+}
+
+.btn:focus-visible,
+.tab:focus-visible,
+.icon-btn:focus-visible,
+.book-btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.card-actions { display: flex; gap: 8px; margin-top: auto; }
+
+.seat-select {
+  height: 44px;
+  width: 104px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+}
+
+.card-actions .book-btn { flex: 1; margin-top: 0; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(20, 33, 61, 0.62);
+}
+
+.modal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  background: var(--card);
+  border-radius: 14px;
+}
+
+.modal-head { display: flex; justify-content: space-between; align-items: center; }
+.modal-head h2 { margin: 0; font-size: 20px; }
+
+.icon-btn {
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tabs { display: flex; padding: 4px; background: #e9edf5; border-radius: 10px; }
+
+.tab {
+  flex: 1;
+  padding: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab.active { background: #fff; color: var(--navy); }
+
+.modal-form { display: flex; flex-direction: column; gap: 14px; }
+.modal-form input { width: 100%; }
+
+#auth-message { margin: 0; padding: 10px 14px; border-radius: 8px; font-weight: 500; }
+#auth-message:empty { display: none; }
+#auth-message.error { background: var(--error-bg); color: var(--error-text); }

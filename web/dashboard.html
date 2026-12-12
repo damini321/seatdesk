@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeatDesk - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">SeatDesk <span class="tagline" id="role-label">Corridor booking desk</span></div>
+    <div id="nav-guest" class="nav-user">
+      <button type="button" id="open-signin" class="btn btn-outline btn-small">Sign in</button>
+      <button type="button" id="open-register" class="btn btn-accent btn-small">Register</button>
+    </div>
+    <div id="nav-user" class="nav-user hidden">
+      <span id="user-name"></span>
+      <button type="button" id="logout-btn" class="btn btn-accent btn-small">Log out</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Find your seat, hold it in one tap</h1>
+    <p>Browse every trip. Sign in only when you are ready to book.</p>
+  </header>
+
+  <main class="content">
+    <form id="search-form" class="search-form">
+      <div class="field">
+        <label for="origin">From</label>
+        <input type="text" id="origin" placeholder="e.g. Pune">
+      </div>
+      <div class="field">
+        <label for="destination">To</label>
+        <input type="text" id="destination" placeholder="e.g. Goa">
+      </div>
+      <div class="field">
+        <label for="max-fare">Max fare (INR)</label>
+        <input type="text" id="max-fare" placeholder="e.g. 800">
+      </div>
+      <button type="submit" class="btn btn-primary">Search trips</button>
+    </form>
+
+    <p id="message"></p>
+
+    <div id="trip-list"></div>
+  </main>
+
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title">Please sign in to book</h2>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="tabs">
+        <button type="button" id="tab-signin" class="tab active">Sign in</button>
+        <button type="button" id="tab-register" class="tab">Create account</button>
+      </div>
+
+      <form id="signin-form" class="modal-form">
+        <div class="field">
+          <label for="signin-email">Email</label>
+          <input type="text" id="signin-email" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="signin-password">Password</label>
+          <input type="password" id="signin-password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+
+      <form id="register-form" class="modal-form hidden">
+        <div class="field">
+          <label for="reg-name">Full name</label>
+          <input type="text" id="reg-name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input type="text" id="reg-email" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="reg-password">Password (8 characters or more)</label>
+          <input type="password" id="reg-password" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Create account</button>
+      </form>
+
+      <p id="auth-message"></p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dash-api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

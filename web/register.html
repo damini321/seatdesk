@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeatDesk - Create account</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="auth-split">
+    <section class="auth-pitch">
+      <div class="brand">SeatDesk</div>
+      <h1>Hold your seat in one tap</h1>
+      <p>Live seats left on every intercity trip. Create an account and go straight to your dashboard.</p>
+    </section>
+    <section class="auth-panel">
+      <form id="register-form" class="auth-card">
+        <h2>Create your account</h2>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input type="text" id="full-name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input type="text" id="reg-email" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="reg-password">Password (8 characters or more)</label>
+          <input type="password" id="reg-password" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Create account</button>
+        <p id="message"></p>
+        <p class="auth-note">Already registered? <a href="dashboard.html">Sign in</a></p>
+      </form>
+    </section>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
