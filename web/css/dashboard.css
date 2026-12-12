@@ -143,3 +143,42 @@ select:focus-visible {
 #auth-message { margin: 0; padding: 10px 14px; border-radius: 8px; font-weight: 500; }
 #auth-message:empty { display: none; }
 #auth-message.error { background: var(--error-bg); color: var(--error-text); }
+
+
+/* ---------- my bookings ---------- */
+.bookings-panel { margin: 20px 0; }
+.bookings-panel h2 { margin: 0 0 12px; font-size: 22px; }
+
+#booking-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.booking-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  background: var(--card);
+  border-radius: 14px;
+  border-top: 4px solid var(--amber);
+  box-shadow: 0 2px 10px rgba(20, 33, 61, 0.08);
+}
+
+.booking-card p { margin: 0; font-size: 14px; color: var(--muted); }
+.booking-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.booking-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+.chip { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.status-held { background: #fff1d6; color: #7a4b00; }
+.status-confirmed { background: var(--success-bg); color: var(--success-text); }
+.status-boarded { background: #e0ecff; color: #173c7a; }
+.status-completed { background: #e9edf5; color: var(--navy); }
+.status-cancelled { background: var(--error-bg); color: var(--error-text); }
+
+.btn-cancel {
+  background: #fff;
+  color: var(--error-text);
+  border: 1px solid var(--error-text);
+}

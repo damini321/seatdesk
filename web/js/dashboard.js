@@ -14,6 +14,8 @@ const signinForm = document.getElementById("signin-form");
 const registerForm = document.getElementById("register-form");
 const tabSignin = document.getElementById("tab-signin");
 const tabRegister = document.getElementById("tab-register");
+const bookingsPanel = document.getElementById("bookings-panel");
+const bookingList = document.getElementById("booking-list");
 
 // The booking a visitor asked for before signing in; it continues after sign-in.
 let pendingBooking = null;
@@ -45,6 +47,14 @@ function updateNav(user) {
     navGuest.classList.remove("hidden");
     navUser.classList.add("hidden");
     roleLabel.textContent = "Corridor booking desk";
+  }
+  // Only passengers have bookings of their own to manage.
+  const isPassenger = Boolean(user) && user.role === "passenger";
+  bookingsPanel.classList.toggle("hidden", !isPassenger);
+  if (isPassenger) {
+    loadBookings();
+  } else {
+    bookingList.replaceChildren();
   }
 }
 
@@ -290,6 +300,7 @@ function createBooking(tripId, seats) {
       if (result.status === 201) {
         const text = "Seat held: booking #" + result.data.id + ", INR " + result.data.amount_inr;
         // Reload the cards without a message, then write the booking message last.
+        loadBookings();
         return loadTrips(false).then(function () {
           setMessage(text, "success");
         });
@@ -325,6 +336,139 @@ tripList.addEventListener("click", function (event) {
 });
 
 /* ---------- start ---------- */
+/* ---------- my bookings (passengers) ---------- */
 
+function statusLabel(status) {
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
+// Booking cards are built with createElement and textContent only, never innerHTML.
+function renderBookings(bookings, trips) {
+  bookingList.replaceChildren();
+  if (bookings.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "You have no bookings yet";
+    bookingList.appendChild(empty);
+    return;
+  }
+  bookings.forEach(function (booking) {
+    const trip = trips[booking.trip_id];
+    const card = document.createElement("article");
+    card.className = "booking-card";
+
+    const head = document.createElement("div");
+    head.className = "booking-head";
+    const title = document.createElement("strong");
+    title.textContent = trip ? trip.origin + " to " + trip.destination : "Trip " + booking.trip_id;
+    const chip = document.createElement("span");
+    chip.className = "chip status-" + booking.status;
+    chip.textContent = statusLabel(booking.status);
+    head.appendChild(title);
+    head.appendChild(chip);
+    card.appendChild(head);
+
+    const seatsText = booking.seats === 1 ? "1 seat" : booking.seats + " seats";
+    const lines = ["Booking #" + booking.id + ", " + seatsText + ", INR " + booking.amount_inr];
+    if (trip) {
+      lines.push("Departs " + trip.departure_at);
+    }
+    lines.forEach(function (line) {
+      const p = document.createElement("p");
+      p.textContent = line;
+      card.appendChild(p);
+    });
+
+    // Only held and confirmed bookings can be changed by the passenger.
+    if (booking.status === "held" || booking.status === "confirmed") {
+      const actions = document.createElement("div");
+      actions.className = "booking-actions";
+      if (booking.status === "held") {
+        const pay = document.createElement("button");
+        pay.className = "btn btn-primary btn-small";
+        pay.setAttribute("data-action", "pay");
+        pay.setAttribute("data-booking-id", booking.id);
+        pay.textContent = "Pay now";
+        actions.appendChild(pay);
+      }
+      const cancel = document.createElement("button");
+      cancel.className = "btn btn-cancel btn-small";
+      cancel.setAttribute("data-action", "cancel");
+      cancel.setAttribute("data-booking-id", booking.id);
+      cancel.textContent = booking.status === "held" ? "Cancel" : "Cancel booking";
+      actions.appendChild(cancel);
+      card.appendChild(actions);
+    }
+    bookingList.appendChild(card);
+  });
+}
+
+// Load this passenger's bookings (newest first), plus the trip of each one for its route name.
+function loadBookings() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!token) {
+    return Promise.resolve();
+  }
+  return apiRequest("GET", "/bookings?limit=50", token)
+    .then(function (result) {
+      if (result.status !== 200) {
+        bookingList.replaceChildren();
+        return;
+      }
+      const bookings = result.data.items.slice().reverse();
+      const tripIds = Array.from(new Set(bookings.map(function (b) { return b.trip_id; })));
+      return Promise.all(tripIds.map(function (id) { return apiRequest("GET", "/trips/" + id); }))
+        .then(function (responses) {
+          const trips = {};
+          responses.forEach(function (r) {
+            if (r.status === 200) {
+              trips[r.data.id] = r.data;
+            }
+          });
+          renderBookings(bookings, trips);
+        });
+    })
+    .catch(function () {
+      setMessage("Could not reach SeatDesk", "error");
+    });
+}
+
+// Pay or cancel: refresh the bookings and the trip cards, then show the message last.
+function changeBooking(action, bookingId) {
+  const token = localStorage.getItem(TOKEN_KEY);
+  apiRequest("POST", "/bookings/" + bookingId + "/" + action, token)
+    .then(function (result) {
+      if (result.status === 401) {
+        localStorage.removeItem(TOKEN_KEY);
+        updateNav(null);
+        openModal("signin", "Your session ended. Please sign in again");
+        return;
+      }
+      if (result.status !== 200) {
+        setMessage(detailText(result.data, "That did not work"), "error");
+        return;
+      }
+      const text = action === "pay"
+        ? "Booking #" + bookingId + " paid. It is now confirmed."
+        : "Booking #" + bookingId + " cancelled. Refund: INR " + result.data.refund_inr;
+      loadBookings();
+      return loadTrips(false).then(function () {
+        setMessage(text, "success");
+      });
+    })
+    .catch(function () {
+      setMessage("Could not reach SeatDesk", "error");
+    });
+}
+
+// Event delegation: ONE click listener on #booking-list for every Pay and Cancel button.
+bookingList.addEventListener("click", function (event) {
+  const target = event.target;
+  const action = target.getAttribute("data-action");
+  if (action !== "pay" && action !== "cancel") {
+    return;
+  }
+  changeBooking(action, Number(target.getAttribute("data-booking-id")));
+});
 loadUser();
 loadTrips(true);
